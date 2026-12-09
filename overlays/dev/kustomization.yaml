@@ -4,9 +4,19 @@ namespace: dev
 resources:
   - ../../base
   - ingress.yaml
+  - postgres.yaml
+patches:
+  - path: web-db-patch.yaml
+configMapGenerator:
+  - name: db-config
+    literals:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=app
+      - DB_USER=app
 images:
   - name: 20.0.0.29:5000/web
-    newTag: 1.0.0
+    newTag: 1.0.1
 replicas:
   - name: web
     count: 1
